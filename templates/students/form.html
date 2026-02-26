@@ -1,0 +1,16 @@
+<h1>{{ action }} Student</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <p>
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" value="{{ student.name|default:'' }}" required>
+    </p>
+    <p>
+        <label for="score">Score:</label>
+        <input type="number" name="score" id="score" value="{{ student.score|default:'' }}" required>
+    </p>
+    <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'student_list' %}">Back to List</a>
